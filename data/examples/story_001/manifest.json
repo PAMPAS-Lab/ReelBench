@@ -1,0 +1,100 @@
+{
+  "name": "Farmer Story (Test)",
+  "description": "分镜号：001，景别：农田清晨，角度：远景，镜头描述：农夫蹲在田边看着长势缓慢的禾苗，越看越焦急，仿佛每一寸迟缓都在和他作对。\n分镜号：002，景别：田垄之间，角度：中景，镜头描述：等到四下无人时，他忽然生出一个“聪明”办法，弯腰把每一株禾苗都往上提了一截。\n分镜号：003，景别：劳作过程，角度：近景，镜头描述：一整天的忙碌让他累得直不起腰，可他看着似乎长高的苗，心里反而越来越得意。\n分镜号：00",
+  "total_shots": 3,
+  "shots": [
+    {
+      "id": "shot_001",
+      "shot_index": 0,
+      "prompt": "将上述参考图作为风格与角色/场景参考，生成一个连贯的单一镜头、有剧情与动作发展，不要按参考图顺序切换或依次播放。\n\n资产参考图和描述：\n- [@图1]是分镜参考图。\n- [@图2]是分镜场景放射状延伸农田，以地平线为消失点的广阔耕作区，强调纵深感与植被生命周期的空间转变。\n- [@图3]是角色粗麻布衫常态，穿着灰褐色麻布短衫的中年农夫，皮肤黝黑，指甲缝带泥，神态焦虑或呆滞。\n\n根据分镜参考图和资产参考图生成分镜视频：\n\n镜头语言：\n镜头带着压迫感缓慢向前推进，模拟农夫焦躁的视线。农夫的肩膀随着急促的呼吸微微起伏，他伸出手粗暴地拨弄了一下眼前的禾苗，泥土被带起少许。背景中的雾气随微风缓慢流动，远处的树木轮廓逐渐清晰。\n\n音效:清晨细微的鸟鸣声，沉重的呼吸声，手指摩擦泥土的沙沙声\n\n美术风格: Pixar-style 3D animation, soft warm cinematic lighting, emotional storytelling atmosphere, soft depth of field.",
+      "video_file": "videos/shot_0.mp4",
+      "ref_images": [
+        "assets/storyboard_shot_1.jpg",
+        "assets/scene_farmland.jpg",
+        "assets/character_farmer_normal.jpg"
+      ],
+      "input_payload": {
+        "imageUrls": [],
+        "referenceOrigin": [
+          {
+            "type": "storyboard",
+            "name": "Shot 1 storyboard",
+            "description": "Storyboard reference image"
+          },
+          {
+            "type": "scene",
+            "name": "放射状延伸农田",
+            "description": "以地平线为消失点的广阔耕作区，强调纵深感与植被生命周期的空间转变。"
+          },
+          {
+            "type": "character",
+            "name": "粗麻布衫常态",
+            "description": "穿着灰褐色麻布短衫的中年农夫，皮肤黝黑，指甲缝带泥，神态焦虑或呆滞。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shot_002",
+      "shot_index": 1,
+      "prompt": "将上述参考图作为风格与角色/场景参考，生成一个连贯的单一镜头、有剧情与动作发展，不要按参考图顺序切换或依次播放。\n\n资产参考图和描述：\n- [@图1]是分镜参考图。\n- [@图2]是分镜场景放射状延伸农田，以地平线为消失点的广阔耕作区，强调纵深感与植被生命周期的空间转变。\n- [@图3]是角色粗麻布衫常态，穿着灰褐色麻布短衫的中年农夫，皮肤黝黑，指甲缝带泥，神态焦虑或呆滞。\n\n根据分镜参考图和资产参考图生成分镜视频：\n\n镜头语言：\n镜头跟随农夫拔起的动作同步向上拉升。农夫咬紧牙关，面部肌肉剧烈抽动，猛地发力将禾苗向上提拉，泥土被翻开，露出白色的细碎根系。他顺着田垄向画右移动，重复提拔动作，脚底踩在泥土上留下深陷的印记。\n\n音效:植物根部脱离泥土的断裂声，农夫@15fd9c5d-d8c0-46a8-9275-44417a32733f吃力的闷哼声\n\n美术风格: Pixar-style 3D animation, soft warm cinematic lighting, emotional storytelling atmosphere, soft depth of field.",
+      "video_file": "videos/shot_1.mp4",
+      "ref_images": [
+        "assets/storyboard_shot_2.jpg",
+        "assets/scene_farmland.jpg",
+        "assets/character_farmer_normal.jpg"
+      ],
+      "input_payload": {
+        "imageUrls": [],
+        "referenceOrigin": [
+          {
+            "type": "storyboard",
+            "name": "Shot 2 storyboard",
+            "description": "Storyboard reference image"
+          },
+          {
+            "type": "scene",
+            "name": "放射状延伸农田",
+            "description": "以地平线为消失点的广阔耕作区，强调纵深感与植被生命周期的空间转变。"
+          },
+          {
+            "type": "character",
+            "name": "粗麻布衫常态",
+            "description": "穿着灰褐色麻布短衫的中年农夫，皮肤黝黑，指甲缝带泥，神态焦虑或呆滞。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shot_003",
+      "shot_index": 2,
+      "prompt": "将上述参考图作为风格与角色/场景参考，生成一个连贯的单一镜头、有剧情与动作发展，不要按参考图顺序切换或依次播放。\n\n资产参考图和描述：\n- [@图1]是分镜参考图。\n- [@图2]是分镜场景放射状延伸农田，以地平线为消失点的广阔耕作区，强调纵深感与植被生命周期的空间转变。\n- [@图3]是角色汗透得意态，衣衫被汗水浸透、面带得意笑容的农夫，发丝湿润，皮肤因体力消耗呈现油亮感。\n\n根据分镜参考图和资产参考图生成分镜视频：\n\n镜头语言：\n镜头极其缓慢地右摇。农夫用手背擦去额头的汗水，原本紧绷的嘴角逐渐向两边拉开，露出一丝得意的、自作聪明的笑容。他低头审视着那排“长高”的苗，焦点从他的脸部平滑迁移到带有泥垢的指尖。\n\n音效:晚风吹过叶片的低语，沉重但轻快的喘息声\n\n美术风格: Pixar-style 3D animation, soft warm cinematic lighting, emotional storytelling atmosphere, soft depth of field.",
+      "video_file": "videos/shot_2.mp4",
+      "ref_images": [
+        "assets/storyboard_shot_3.jpg",
+        "assets/scene_farmland.jpg",
+        "assets/character_farmer_sweaty.jpg"
+      ],
+      "input_payload": {
+        "imageUrls": [],
+        "referenceOrigin": [
+          {
+            "type": "storyboard",
+            "name": "Shot 3 storyboard",
+            "description": "Storyboard reference image"
+          },
+          {
+            "type": "scene",
+            "name": "放射状延伸农田",
+            "description": "以地平线为消失点的广阔耕作区，强调纵深感与植被生命周期的空间转变。"
+          },
+          {
+            "type": "character",
+            "name": "汗透得意态",
+            "description": "衣衫被汗水浸透、面带得意笑容的农夫，发丝湿润，皮肤因体力消耗呈现油亮感。"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# ReelBench Model Configuration
+# Copy this file to model_config.yaml and fill in your API credentials.
+
+vlm:
+  api_key: "YOUR_API_KEY_HERE"
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  model: "Qwen3.5-Plus"
+  max_tokens: 4096
+  temperature: 0.1
+  seed: 42
+  top_p: 0.01
+  top_k: 1
+  video_fps: 2.0
+  timeout: 120

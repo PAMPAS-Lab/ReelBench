@@ -1,0 +1,17 @@
+# ReelBench Evaluation Configuration
+
+scoring:
+  mode: subjective
+  scale: 100
+  aggregation: mean
+
+shot_modules:
+  - vlm_a_instruction
+  - vlm_b_character
+  - vlm_cd_technical
+  - vlm_e_physics
+
+cross_shot_modules:
+  - vlm_f_continuity
+  - vlm_g_cinematic
+  - vlm_h_narrative
