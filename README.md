@@ -3,6 +3,14 @@
 </p>
 
 <p align="center">
+  <a href="https://pampas-lab.github.io/ReelBench/"><img src="https://img.shields.io/badge/Project-Page-52678e" alt="Project Page"></a>
+  <a href="https://pampas-lab.github.io/ReelBench/#cases"><img src="https://img.shields.io/badge/Video-Comparisons-52678e" alt="Video Comparisons"></a>
+  <a href="https://www.kaggle.com/datasets/ab0a86300a9dd7b939d97544b14ab6a1858b832097e16571c206491dd5d5fb18"><img src="https://img.shields.io/badge/Dataset-Kaggle-52678e" alt="Dataset Kaggle"></a>
+  <a href="#citation"><img src="https://img.shields.io/badge/Citation-BibTeX-52678e" alt="Citation BibTeX"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/Code-Apache%202.0-52678e" alt="Code license: Apache 2.0"></a>
+</p>
+
+<p align="center">
   <strong>Fengjing&nbsp;Zhang<sup>∗</sup> &ensp; Longrong&nbsp;Chen<sup>∗</sup> &ensp; Buyue&nbsp;Zhou<sup>∗</sup></strong><br>
   <strong>Jian&nbsp;Peng &ensp; Meiling&nbsp;Lin &ensp; Changliang&nbsp;Xu<sup>†</sup></strong>
 </p>
@@ -10,17 +18,6 @@
 <p align="center">
   Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences<br>
   <sub>∗ Equal contribution &emsp; † Corresponding author</sub>
-</p>
-
-<p align="center">
-  <a href="https://pampas-lab.github.io/ReelBench/"><strong>Project page</strong></a> &ensp;·&ensp;
-  <a href="https://pampas-lab.github.io/ReelBench/#cases"><strong>Video comparisons</strong></a> &ensp;·&ensp;
-  <a href="https://www.kaggle.com/datasets/ab0a86300a9dd7b939d97544b14ab6a1858b832097e16571c206491dd5d5fb18"><strong>Dataset</strong></a> &ensp;·&ensp;
-  <a href="#citation"><strong>Citation</strong></a>
-</p>
-
-<p align="center">
-  <a href="#license"><img src="https://img.shields.io/badge/Code-Apache%202.0-52678e" alt="Code license: Apache 2.0"></a>
 </p>
 
 ## Overview
