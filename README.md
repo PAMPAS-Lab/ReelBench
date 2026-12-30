@@ -17,7 +17,7 @@
 Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences<br>
 ∗ Equal contribution · † Corresponding author
 
-ReelBench evaluates how image references affect multi-shot narrative video generation. For each story, we keep the shot descriptions fixed and compare three inputs: asset images alone, assets with storyboards, and storyboards used as first frames or image references.
+We introduce **ReelBench**, an evaluation framework and dataset for image-guided multi-shot narrative video generation. ReelBench supports controlled comparisons among different image reference conditions within the same story and evaluates generated videos along seven dimensions and 40 subdimensions.
 
 [![ReelBench data, evaluation dimensions and reference conditions](project-page/media/teaser.png)](https://pampas-lab.github.io/ReelBench/)
 
@@ -25,7 +25,7 @@ ReelBench evaluates how image references affect multi-shot narrative video gener
 
 This repository provides the evaluator and prompts for scoring generated videos. It takes an ordered story manifest, video clips and reference images as input. The example manifest illustrates the schema; media must be supplied separately.
 
-| Dimension | Module | Type | Sub-dimensions |
+| Dimension | Module | Type | Subdimensions |
 |---|---|---|---|
 | Instruction Alignment | `vlm_a_instruction` | Shot-level | A1–A6 |
 | Character Quality | `vlm_b_character` | Shot-level | B1–B7 |
@@ -140,8 +140,8 @@ The evaluation produces a JSON file with the following structure:
 
 ## Scoring
 
-- **Sub-dimension scores**: 0–100 integer scale, produced by the VLM evaluator
-- **Module score**: Mean of sub-dimension scores within the module
+- **Subdimension scores**: 0–100 integer scale, produced by the VLM evaluator
+- **Module score**: Mean of subdimension scores within the module
 - **Shot score**: Mean of shot-level module scores and the average cross-shot score from adjacent pairs
 - **Story score**: Mean of all shot scores
 
