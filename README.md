@@ -11,16 +11,6 @@ ReelBench studies how image references affect multi-shot narrative video generat
 
 [![ReelBench data, evaluation dimensions and reference conditions](project-page/media/teaser.png)](https://pampas-lab.github.io/ReelBench/)
 
-## Reference conditions
-
-| Condition | Visual input | Vidu Q2 overall |
-| --- | --- | ---: |
-| A-R2V | Asset images only | 67.47 |
-| SA-R2V | Asset images and storyboard | **70.40** |
-| I2V | Storyboard as the first frame | 66.95 |
-
-These scores cover the controlled comparison on 100 stories in the 3D animation style. The [cross-model experiment](https://pampas-lab.github.io/ReelBench/#results) uses a separate stratified sample of up to 60 story–style pairs per model. On that sample, the advantage of combined references persisted for Vidu Q2. For Seedance 2.0, no pairwise overall difference was statistically significant.
-
 ## Evaluation
 
 This repository provides the evaluator and prompts for scoring generated videos. It takes an ordered story manifest, video clips and reference images as input. The example manifest illustrates the schema; media must be supplied separately.
