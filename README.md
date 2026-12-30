@@ -21,6 +21,10 @@
   <a href="#citation"><strong>Citation</strong></a>
 </p>
 
+<p align="center">
+  <a href="#license"><img src="https://img.shields.io/badge/Code-Apache%202.0-52678e" alt="Code license: Apache 2.0"></a>
+</p>
+
 ## Overview
 
 ReelBench evaluates how image references affect multi-shot narrative video generation. For each story, we keep the shot descriptions fixed and compare three inputs: asset images alone, assets with storyboards, and storyboards used as first frames or image references.
@@ -181,3 +185,9 @@ Stage 3: Score aggregation
   url = {https://pampas-lab.github.io/ReelBench/}
 }
 ```
+
+## License
+
+The ReelBench source code is licensed under the [Apache License 2.0](LICENSE).
+
+The [ReelBench dataset](https://www.kaggle.com/datasets/ab0a86300a9dd7b939d97544b14ab6a1858b832097e16571c206491dd5d5fb18) is subject to the terms listed on Kaggle. The code license does not cover the dataset, paper, figures, images, or videos.
