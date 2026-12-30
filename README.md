@@ -1,13 +1,33 @@
-# ReelBench: Towards Systematic Evaluation of Multi-Shot Narrative Video Generation under Image Reference
+<p align="center">
+  <a href="https://pampas-lab.github.io/ReelBench/"><img src="project-page/media/reelbench.jpg" width="100%" alt="ReelBench · ICLR 2027"></a>
+</p>
 
-**ICLR 2027** · [Project page](https://pampas-lab.github.io/ReelBench/) · [Video comparisons](https://pampas-lab.github.io/ReelBench/#cases) · [Dataset](https://www.kaggle.com/datasets/ab0a86300a9dd7b939d97544b14ab6a1858b832097e16571c206491dd5d5fb18) · [Citation](#citation)
+<h2 align="center">Towards Systematic Evaluation of Multi-Shot<br>Narrative Video Generation under Image Reference</h2>
 
-Fengjing Zhang∗, Longrong Chen∗, Buyue Zhou∗, Jian Peng, Meiling Lin, Changliang Xu†
+<p align="center">
+  <strong>Fengjing&nbsp;Zhang<sup>∗</sup> &ensp; Longrong&nbsp;Chen<sup>∗</sup> &ensp; Buyue&nbsp;Zhou<sup>∗</sup></strong><br>
+  <strong>Jian&nbsp;Peng &ensp; Meiling&nbsp;Lin &ensp; Changliang&nbsp;Xu<sup>†</sup></strong>
+</p>
 
-Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences
-∗ Equal contribution · † Corresponding author
+<p align="center">
+  Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences<br>
+  <sub>∗ Equal contribution &emsp; † Corresponding author</sub>
+</p>
 
-ReelBench studies how image references affect multi-shot narrative video generation. We keep the story and shot descriptions fixed and vary the visual inputs. The dataset covers **100 stories**, **300 story–style pairs** and **1,926 shots** across 3D animation, live action and 2D anime.
+<p align="center">
+  <a href="https://pampas-lab.github.io/ReelBench/"><strong>Project page</strong></a> &ensp;·&ensp;
+  <a href="https://pampas-lab.github.io/ReelBench/#cases"><strong>Video comparisons</strong></a> &ensp;·&ensp;
+  <a href="https://www.kaggle.com/datasets/ab0a86300a9dd7b939d97544b14ab6a1858b832097e16571c206491dd5d5fb18"><strong>Dataset</strong></a> &ensp;·&ensp;
+  <a href="#citation"><strong>Citation</strong></a>
+</p>
+
+## Overview
+
+ReelBench evaluates how image references affect multi-shot narrative video generation. For each story, we keep the shot descriptions fixed and compare three inputs: asset images alone, assets with storyboards, and storyboards used as first frames or image references.
+
+<p align="center">
+  <strong>100</strong> stories &emsp;·&emsp; <strong>3</strong> visual styles &emsp;·&emsp; <strong>1,926</strong> shots &emsp;·&emsp; <strong>40</strong> sub-dimensions
+</p>
 
 [![ReelBench data, evaluation dimensions and reference conditions](project-page/media/teaser.png)](https://pampas-lab.github.io/ReelBench/)
 
