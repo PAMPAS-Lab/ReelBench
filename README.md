@@ -1,8 +1,6 @@
 <p align="center">
-  <a href="https://pampas-lab.github.io/ReelBench/"><img src="project-page/media/reelbench.jpg" width="100%" alt="ReelBench · ICLR 2027"></a>
+  <a href="https://pampas-lab.github.io/ReelBench/"><img src="project-page/media/reelbench.jpg" width="100%" alt="ReelBench: Towards Systematic Evaluation of Multi-Shot Narrative Video Generation under Image Reference"></a>
 </p>
-
-<h2 align="center">Towards Systematic Evaluation of Multi-Shot<br>Narrative Video Generation under Image Reference</h2>
 
 <p align="center">
   <strong>Fengjing&nbsp;Zhang<sup>∗</sup> &ensp; Longrong&nbsp;Chen<sup>∗</sup> &ensp; Buyue&nbsp;Zhou<sup>∗</sup></strong><br>
