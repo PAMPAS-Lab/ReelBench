@@ -10,3 +10,6 @@ results*.json
 test_results*.json
 .DS_Store
 Thumbs.db
+
+# Local evaluator credentials
+/configs/model_config.yaml

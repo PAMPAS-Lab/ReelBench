@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="description" content="ICLR 2027. Compare asset references, storyboards and first frames across 100 stories in three visual styles."><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReelBench — Multi-shot video generation</title>
+
+<style>
+:root{--wine:#a63832;--paper:#fffcf8;--ink:#292322;--rule:#d9cfc4}
+html{background:var(--paper)}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:light}body{margin:0 auto;width:min(94%,1040px);background:var(--paper);color:var(--ink);font:17px/1.66 Arial,sans-serif}
+header{text-align:center;padding:56px 0 30px}h1,h2{font-family:Georgia,"Times New Roman",serif;color:var(--ink);font-weight:normal;text-align:center;text-wrap:balance}
+h1{font-size:clamp(29px,3.65vw,51px);line-height:1.12;letter-spacing:-.033em;margin:0 auto 20px}h1 b{color:var(--wine)}header p{font:italic 19px Georgia;color:#64605b}a,button,select{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+header a,.play{display:inline-block;background:var(--wine);color:white;padding:8px 19px;border-radius:7px;margin:4px 2px;font:500 14px/1.5 Arial}header a:hover,.play:hover{background:#812923}
+figure{margin:10px auto 0}img{display:block;width:100%;cursor:zoom-in}figcaption{font:15px/1.48 Georgia;color:#55514c;text-align:center;margin:12px auto 0;max-width:840px}
+section{padding-top:48px}h2{font-size:clamp(30px,4vw,40px);line-height:1.2;margin:0 auto 20px;letter-spacing:-.03em}section p{max-width:820px;margin:14px auto;color:#393734}#abstract p{text-align:justify;hyphens:auto}
+.scroll{overflow:auto;margin:25px auto 15px}table{width:100%;border-collapse:collapse;font:15px/1.5 Arial;font-variant-numeric:tabular-nums;border-block:2px solid #383633;white-space:nowrap}
+td,th{padding:8px;text-align:right}td:first-child,th:first-child{text-align:left}th{border-bottom:1px solid}td:nth-child(3){font-weight:bold}tr:nth-child(even){background:#f3efe9}tbody tr:hover{background:#efe6df}.note{font-size:14px;color:#635f59}
+.row,.tools,.shots{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}.tools{margin:25px 0 12px}button,select{border:0;background:var(--paper);padding:7px;font-size:15px}select{border:1px solid #ccc;border-radius:7px}.active{color:var(--wine);font-weight:bold;box-shadow:0 2px var(--wine)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}video{display:block;width:100%;aspect-ratio:16/9;background:#222}.row{margin-top:20px;color:#6b625a}footer{border-top:1px solid #ddd;margin-top:48px;padding:25px 0;text-align:center;font:16px Georgia}
+@media(max-width:700px){body{width:92%;font-size:16px}header{padding:32px 0 15px}header a{font-size:13px;padding:7px 12px}.pair{grid-template-columns:1fr}.shots{order:3;width:100%;justify-content:center}section{padding-top:35px}#abstract p{text-align:left}}
+
+th,.active,#meta{color:var(--wine)}
+#cases{text-align:center}.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:20px auto 28px;border-bottom:1px solid var(--rule)}
+.tabs button{padding:9px 4px;font-size:16px}.tabs button:hover,button:not(.play):hover{color:var(--wine)}
+#cases h3{font:normal 26px Georgia;margin:12px 0}#cases p{font-size:16px;line-height:1.55}.conditions{display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;font-size:14px;margin:18px auto}
+#cases figure{margin:22px auto 0}#cases figcaption{font:16px/1.6 Arial;color:#403639}#cases img{max-height:760px;object-fit:contain}
+#cases [hidden]{display:none}#explore{border-top:1px solid #f0dbd5;margin-top:42px}
+
+.brief{text-align:left;margin:20px auto;max-width:880px}#cases .brief p{margin:6px auto}
+.clips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;margin:24px 0 8px;font-size:14px}
+.clips video{margin:8px 0;cursor:pointer;background:#1f1518}.clips span{font-variant-numeric:tabular-nums;color:#625459}
+.controls{display:flex;align-items:center;gap:12px;max-width:740px;margin:10px auto}.controls input{accent-color:var(--wine);min-width:0;flex:1}.play{width:120px;padding:8px}.again,.note a{color:var(--wine)}
+#cases .note{font-size:14px}.observation{text-align:left;border-left:3px solid var(--wine);padding:4px 18px}
+@media(max-width:740px){.clips{grid-auto-flow:row;grid-auto-columns:auto}.controls{position:sticky;bottom:0;background:var(--paper)}.clips video{max-height:32vh;object-fit:contain}}
+
+header a{border:1px solid var(--wine);transition:background .18s,color .18s}
+header a:not(:first-of-type){background:transparent;color:var(--wine);border-color:#cbbab4}
+header a:not(:first-of-type):hover{background:#f0e8e2}
+header:before,h2:before{content:"";display:block;width:42px;height:2px;background:#ac8c67;margin:0 auto 21px}
+header:before{width:62px;background:var(--wine)}
+figure img{background:white;border:1px solid #e6dfd6;padding:5px}
+.clips b{color:var(--wine);font-weight:600}
+.observation{background:#faf0ec;padding:13px 18px}
+.controls input{accent-color:var(--wine)}
+button:focus-visible,a:focus-visible{outline:2px solid #966f46;outline-offset:3px}
+.tabs{display:grid;grid-template-columns:1fr 1.45fr .9fr 1fr;gap:0 12px;align-items:stretch}
+.tabs button{font:500 16px/1.35 Georgia,serif;padding:12px 4px;text-wrap:balance;display:flex;flex-direction:column;align-items:center}
+.tabs button span{font:600 12px Arial;letter-spacing:1px;margin-bottom:6px;color:var(--wine)}
+.tabs .active{font-weight:bold}
+@media(max-width:850px){.tabs{grid-template-columns:1fr 1fr;gap:6px}.tabs button{font-size:15px}}
+
+.tabs{border:0;gap:10px}
+.tabs button{border:1px solid transparent;border-radius:10px;padding:14px 7px 16px;transition:background-color .2s,color .2s,box-shadow .2s,border-color .2s}
+.tabs button span{color:#a63832}
+.tabs button:hover{background:#f9f1f0;border-color:#f0dbd5}
+.tabs button.active{background:linear-gradient(155deg,#fffcf8,#f2dfda);color:#a63832;border-color:#e1bbb9;box-shadow:inset 0 -3px #a63832,0 3px 9px #70231910}
+.tabs button.active span{color:#a63832}
+.tabs button:focus-visible{outline-color:var(--wine)}
+@media(max-width:540px){.tabs{gap:6px}.tabs button{padding:10px 5px 13px;font-size:14px}}
+
+.venue{font:bold 14px Arial;letter-spacing:.19em;color:var(--wine);margin-bottom:20px}
+header .names{font:normal 18px/1.6 Georgia,serif;color:var(--ink);margin-bottom:6px}
+header .aff{font:14px/1.7 Arial;color:#665f5b;margin:0 auto 21px}
+#citation pre{padding:20px;background:#f2eee7;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 monospace}
+nav a:focus-visible,button:focus-visible{outline:3px solid #387293;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<header><div class="venue">ICLR 2027</div><h1><b>ReelBench:</b> Towards Systematic Evaluation of Multi-Shot Narrative Video Generation under Image Reference</h1>
+<p class="names">Fengjing Zhang*, Longrong Chen*, Buyue Zhou*, Jian Peng, Meiling Lin, Changliang Xu?</p>
+<p class="aff">Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences<br>* Equal contribution &nbsp; ? &nbsp; ? Corresponding author</p>
+<nav><a href="https://github.com/PAMPAS-Lab/ReelBench">Code ?</a> <a href="https://www.kaggle.com/datasets/ab0a86300a9dd7b939d97544b14ab6a1858b832097e16571c206491dd5d5fb18">Dataset ?</a> <a href="#results">Results</a> <a href="#cases">Video comparisons</a> <a href="#citation">BibTeX</a></nav></header>
+<figure><a href="media/teaser.png" target="_blank"><img src="media/teaser.png" alt="ReelBench compares multi-shot videos generated from the same story under different image reference conditions."></a><figcaption>ReelBench compares multi-shot videos generated from the same story under different image reference conditions.</figcaption></figure><section id="abstract"><h2>Abstract</h2><p>Multi-shot narrative video generation increasingly relies on image references, including asset and storyboard images, to maintain visual and narrative consistency across independently generated shots. Yet existing benchmarks primarily assess final video quality or rank model capabilities, offering limited insight into how different forms of image conditioning affect generation. We introduce ReelBench, an evaluation framework and dataset for image-guided multi-shot narrative video generation. ReelBench comprises 300 story-style pairs with associated asset and storyboard images across three visual styles: Pixar-style animation, live-action realism, and 2D anime. It supports controlled comparisons among image reference conditions within the same story and evaluates generated videos along seven dimensions and 40 subdimensions: instruction alignment, character quality, visual quality, physical plausibility, visual continuity, cinematic quality, and narrative coherence. Our experiments show that the benefit of first-frame anchoring is bounded by the model&#x27;s temporal continuation capability from a static reference, and that reference complexity affects physical plausibility more strongly than overall scores. ReelBench agrees with human overall preferences in over 90% of pairwise comparisons.</p></section><section><h2>Dataset Construction</h2><figure><a href="media/dataset.png" target="_blank"><img src="media/dataset.png" alt="Each story is divided into shots and paired with asset images and storyboards. The dataset contains 1,926 shots across 300 story&ndash;style pairs."></a><figcaption>Each story is divided into shots and paired with asset images and storyboards. The dataset contains 1,926 shots across 300 story&ndash;style pairs.</figcaption></figure></section>
+<section id="results"><h2>Benchmark Results</h2><p>We compare asset images alone (A-R2V), assets with storyboards (SA-R2V), and storyboards used as image or first-frame references (I2V).</p><div class="scroll"><table><thead><tr><th>Model</th><th>Reference</th><th>Overall</th><th>IA</th><th>CQ</th><th>VQ</th><th>PP</th><th>VC</th><th>Cine</th><th>NC</th></tr></thead><tbody><tr><td>Seedance 2.0</td><td>A-R2V</td><td>67.00</td><td>65.11</td><td>67.43</td><td>63.62</td><td>59.72</td><td>70.04</td><td>75.31</td><td>73.15</td></tr><tr><td>Seedance 2.0</td><td>I2V</td><td>66.93</td><td>65.10</td><td>70.26</td><td>63.80</td><td>59.32</td><td>69.15</td><td>73.56</td><td>71.39</td></tr><tr><td>Seedance 2.0</td><td>SA-R2V</td><td>66.39</td><td>65.35</td><td>70.28</td><td>63.19</td><td>56.91</td><td>68.57</td><td>72.61</td><td>72.30</td></tr><tr><td>Vidu Q2</td><td>SA-R2V</td><td>64.81</td><td>63.38</td><td>68.01</td><td>61.61</td><td>55.73</td><td>67.35</td><td>71.45</td><td>70.55</td></tr><tr><td>Vidu Q2</td><td>A-R2V</td><td>63.32</td><td>61.35</td><td>65.97</td><td>60.34</td><td>55.06</td><td>65.40</td><td>69.51</td><td>70.02</td></tr><tr><td>Vidu Q3</td><td>I2V</td><td>63.12</td><td>61.67</td><td>65.87</td><td>59.51</td><td>54.77</td><td>64.28</td><td>70.69</td><td>69.75</td></tr><tr><td>Vidu Q2</td><td>I2V</td><td>62.69</td><td>61.59</td><td>64.20</td><td>60.02</td><td>54.87</td><td>64.06</td><td>69.30</td><td>68.83</td></tr><tr><td>Wan2.2-TI2V-5B</td><td>I2V</td><td>59.56</td><td>55.11</td><td>60.80</td><td>58.80</td><td>55.02</td><td>59.94</td><td>68.22</td><td>63.86</td></tr><tr><td>LTX-Video 2.3</td><td>I2V</td><td>57.69</td><td>56.23</td><td>54.70</td><td>55.84</td><td>51.57</td><td>57.54</td><td>67.04</td><td>66.09</td></tr><tr><td>SkyReels-V3</td><td>SA-R2V</td><td>55.87</td><td>50.96</td><td>60.13</td><td>55.19</td><td>51.02</td><td>57.75</td><td>60.76</td><td>58.73</td></tr><tr><td>LTX-Video</td><td>I2V</td><td>53.31</td><td>52.41</td><td>49.74</td><td>52.11</td><td>47.86</td><td>52.93</td><td>60.30</td><td>62.26</td></tr></tbody></table></div>
+<p class="note">IA &middot; Instruction alignment &nbsp; CQ &middot; Character quality &nbsp; VQ &middot; Visual quality &nbsp; PP &middot; Physical plausibility &nbsp; VC &middot; Visual continuity &nbsp; Cine &middot; Cinematic quality &nbsp; NC &middot; Narrative coherence</p>
+<p><b>The effect of storyboards varies by model.</b> Adding storyboards to asset references raises the overall score for Vidu Q2 from 63.32 to 64.81. For Seedance 2.0, the score falls from 67.00 to 66.39.</p>
+<p><b>Human evaluation.</b> ReelBench agrees with individual human preferences in 95.6% of pairwise comparisons and with the majority vote in 86.8%.</p></section>
+<section id="cases"><h2>Qualitative Results</h2><div class="tabs" aria-label="Case studies"><button aria-pressed="true" class="active"><span>D.1</span>Case Study on Three Reference Conditions</button><button aria-pressed="false" class=""><span>D.2</span>Physical Bottleneck Case Study Across Multiple Reference Interfaces</button><button aria-pressed="false" class=""><span>D.3</span>Case Study on Style Differences</button><button aria-pressed="false" class=""><span>D.4</span>Case Study on Reference Complexity</button></div><article ><h3>Kuang Heng Borrows Light</h3><div class="note">Vidu Q2 &middot; Shot 02</div>
+ <div class="brief"><p><b>Scene.</b> Warm light enters a dark room through a narrow crack in the earthen wall beside Kuang Heng.</p><p><b>Shot action.</b> Focus shifts from the crack to his eyes. He leans toward the wall as the light spreads across his face.</p></div>
+ <div class="clips"><div><b>SA-R2V &middot; Assets + storyboard</b><video muted playsinline preload="none" aria-label="Kuang Heng Borrows Light &middot; SA-R2V &middot; Assets + storyboard" poster="media/case10.jpg" src="media/case10.mp4"></video><span>Overall 75.65</span></div><div><b>A-R2V &middot; Assets only</b><video muted playsinline preload="none" aria-label="Kuang Heng Borrows Light &middot; A-R2V &middot; Assets only" poster="media/case11.jpg" src="media/case11.mp4"></video><span>Overall 71.32</span></div><div><b>I2V &middot; Storyboard as first frame</b><video muted playsinline preload="none" aria-label="Kuang Heng Borrows Light &middot; I2V &middot; Storyboard as first frame" poster="media/case12.jpg" src="media/case12.mp4"></video><span>Overall 65.88</span></div></div><div class="controls"><button class="play">&#9654; Play all</button><input type="range" aria-label="Seek all clips" min="0" max="1000" value="0"><button class="again">&#8635; Replay</button></div>
+ <p class="note">Scores refer to the full stories. <a href="media/case1.png" target="_blank">View original figure &nearr;</a></p>
+ <p class="observation">I2V starts with the intended composition, but the character turns toward the camera and the light shifts with him. His gaze also drifts in A-R2V. SA-R2V keeps his attention on the crack more consistently.</p></article><article hidden><h3>Yu Gong Moves Mountains</h3><div class="note">Vidu Q2 &middot; 2D anime &middot; Shot 03</div>
+ <div class="brief"><p><b>Scene.</b> At the foot of the mountain, workers stand in staggered rows beside a basket of stones and an exposed rock face.</p><p><b>Shot action.</b> The camera pans right as the workers swing their hoes. Each strike should dislodge soil and expose darker rock.</p></div>
+ <div class="clips"><div><b>SA-R2V &middot; Assets + storyboard</b><video muted playsinline preload="none" aria-label="Yu Gong Moves Mountains &middot; SA-R2V &middot; Assets + storyboard" poster="media/case20.jpg" src="media/case20.mp4"></video><span>Overall 62.27 &middot; Physics 49.3</span></div><div><b>A-R2V &middot; Assets only</b><video muted playsinline preload="none" aria-label="Yu Gong Moves Mountains &middot; A-R2V &middot; Assets only" poster="media/case21.jpg" src="media/case21.mp4"></video><span>Overall 62.73 &middot; Physics 49.5</span></div><div><b>I2V &middot; Storyboard as first frame</b><video muted playsinline preload="none" aria-label="Yu Gong Moves Mountains &middot; I2V &middot; Storyboard as first frame" poster="media/case22.jpg" src="media/case22.mp4"></video><span>Overall 64.00 &middot; Physics 50.9</span></div></div><div class="controls"><button class="play">&#9654; Play all</button><input type="range" aria-label="Seek all clips" min="0" max="1000" value="0"><button class="again">&#8635; Replay</button></div>
+ <p class="note">Scores refer to the full stories. <a href="media/case2.png" target="_blank">View original figure &nearr;</a></p>
+ <p class="observation">All three settings struggle to connect the swing of a tool with the movement of rubble. Extra visual references alone do not resolve the timing of physical contact.</p></article><article hidden><h3>The Street Musician</h3><div class="note">Vidu Q2 &middot; A-R2V &middot; Shot 02</div>
+ <div class="brief"><p><b>Scene.</b> Rain falls beneath an overpass. A musician strums his guitar as a pedestrian in a dark suit approaches.</p><p><b>Shot action.</b> The camera tilts up from a puddle to the musician&rsquo;s face. Watch the playing hand, the guitar and the rain.</p></div>
+ <div class="clips"><div><b>Pixar-style animation</b><video muted playsinline preload="none" aria-label="The Street Musician &middot; Pixar-style animation" poster="media/case30.jpg" src="media/case30.mp4"></video><span>Overall 72.40 &middot; Physics 65.5</span></div><div><b>2D anime</b><video muted playsinline preload="none" aria-label="The Street Musician &middot; 2D anime" poster="media/case31.jpg" src="media/case31.mp4"></video><span>Overall 61.95 &middot; Physics 56.9</span></div><div><b>Live action</b><video muted playsinline preload="none" aria-label="The Street Musician &middot; Live action" poster="media/case32.jpg" src="media/case32.mp4"></video><span>Overall 55.00 &middot; Physics 54.9</span></div></div><div class="controls"><button class="play">&#9654; Play all</button><input type="range" aria-label="Seek all clips" min="0" max="1000" value="0"><button class="again">&#8635; Replay</button></div>
+ <p class="note">Scores refer to the full stories. <a href="media/case3.png" target="_blank">View original figure &nearr;</a></p>
+ <p class="observation">Watch the hands on the guitar. Stylized movement can look natural in animation, while small inconsistencies in posture and contact stand out in live action.</p></article><article hidden><h3>One explorer and a crowded hall</h3><div class="note">Vidu Q2 &middot; A-R2V &middot; 3D animation</div>
+ <div class="brief"><p><b>Scene.</b> In the desert, an explorer holds a torn map against the wind. In a stone hall, a group of men gathers around an elephant.</p><p><b>Shot action.</b> Follow the folds of the cloak and map in the first clip. In the second, watch how the reaching hands align with the elephant as the camera pans left.</p></div>
+ <div class="clips"><div><b>1 asset &middot; Shot 01</b><video muted playsinline preload="none" aria-label="One explorer and a crowded hall &middot; 1 asset &middot; Shot 01" poster="media/case40.jpg" src="media/case40.mp4"></video><span>Overall 68.60 &middot; Physics 56.2</span></div><div><b>6 assets &middot; Shot 05</b><video muted playsinline preload="none" aria-label="One explorer and a crowded hall &middot; 6 assets &middot; Shot 05" poster="media/case41.jpg" src="media/case41.mp4"></video><span>Overall 70.03 &middot; Physics 50.7</span></div></div><div class="controls"><button class="play">&#9654; Play all</button><input type="range" aria-label="Seek all clips" min="0" max="1000" value="0"><button class="again">&#8635; Replay</button></div>
+ <p class="note">Scores refer to the full stories. <a href="media/case4.png" target="_blank">View original figure &nearr;</a></p>
+ <p class="observation">In the crowded scene, follow each hand to the part of the elephant it touches. Errors in orientation and contact can be visible even when the overall score is comparable.</p></article></section><section id="citation"><h2>Citation</h2><pre><code>@inproceedings{zhang2027reelbench,
+  title = {{ReelBench}: Towards Systematic Evaluation of Multi-Shot Narrative Video Generation under Image Reference},
+  author = {Fengjing Zhang and Longrong Chen and Buyue Zhou and Jian Peng and Meiling Lin and Changliang Xu},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://pampas-lab.github.io/ReelBench/}
+}</code></pre></section>
+<footer><a href="#">ReelBench &nbsp; &uarr;</a></footer>
+
+<script>
+const panels=[...document.querySelectorAll('article')],tabs=[...document.querySelectorAll('.tabs button')];
+panels.forEach((panel,index)=>{
+ const clips=[...panel.querySelectorAll('video')],btn=panel.querySelector('.play'),slider=panel.querySelector('input');
+ let running=false,version=0;
+ const duration=()=>Math.max(...clips.map(v=>v.duration||0));
+ function pause(){version++;running=false;clips.forEach(v=>v.pause());btn.textContent='\u25b6 Play all'}
+ const load=()=>Promise.all(clips.map(v=>v.readyState?null:new Promise((ok,fail)=>{v.onloadedmetadata=ok;v.onerror=fail;v.preload='auto'})));
+ function seek(){clips.forEach(v=>v.currentTime=Math.min(v.duration,duration()*slider.value/1000))}
+ async function start(){
+  const id=++version;running=true;btn.textContent='\u2161 Pause all';
+  try{await load();if(version!==id)return;if(+slider.value>=999)slider.value=0;seek();
+  await Promise.all(clips.filter(v=>v.currentTime<v.duration).map(v=>v.play()));
+  function tick(){if(version!==id)return;const t=Math.max(...clips.map(v=>v.currentTime));slider.value=t/duration()*1000;
+  if(clips.every(v=>v.ended||v.currentTime>=v.duration)){pause();return}
+  clips.forEach(v=>{if(!v.seeking&&!v.ended&&t-v.currentTime>.12)v.currentTime=Math.min(t,v.duration)});requestAnimationFrame(tick)}tick()
+  }catch{if(id===version){pause();btn.textContent='Retry'}}
+ }
+ btn.onclick=()=>running?pause():start();clips.forEach(v=>v.onclick=btn.onclick);
+ slider.oninput=async()=>{pause();await load();seek()};
+ panel.querySelector('.again').onclick=()=>{pause();slider.value=0;start()};
+ tabs[index].onclick=()=>{panels.forEach((a,j)=>{a.stopPlayback();a.hidden=index!==j;tabs[j].classList.toggle('active',index===j);tabs[j].setAttribute('aria-pressed',index===j)})};
+ panel.stopPlayback=pause;
+})
+</script></html>
