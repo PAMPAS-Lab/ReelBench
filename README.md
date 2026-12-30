@@ -3,30 +3,21 @@
 </p>
 
 <p align="center">
-  <a href="https://pampas-lab.github.io/ReelBench/"><img src="https://img.shields.io/badge/Project-Page-52678e" alt="Project Page"></a>
-  <a href="https://pampas-lab.github.io/ReelBench/#cases"><img src="https://img.shields.io/badge/Video-Comparisons-52678e" alt="Video Comparisons"></a>
-  <a href="https://www.kaggle.com/datasets/ab0a86300a9dd7b939d97544b14ab6a1858b832097e16571c206491dd5d5fb18"><img src="https://img.shields.io/badge/Dataset-Kaggle-52678e" alt="Dataset Kaggle"></a>
-  <a href="#citation"><img src="https://img.shields.io/badge/Citation-BibTeX-52678e" alt="Citation BibTeX"></a>
-  <a href="#license"><img src="https://img.shields.io/badge/Code-Apache%202.0-52678e" alt="Code license: Apache 2.0"></a>
-</p>
-
-<p align="center">
-  <strong>Fengjing&nbsp;Zhang<sup>∗</sup> &ensp; Longrong&nbsp;Chen<sup>∗</sup> &ensp; Buyue&nbsp;Zhou<sup>∗</sup></strong><br>
-  <strong>Jian&nbsp;Peng &ensp; Meiling&nbsp;Lin &ensp; Changliang&nbsp;Xu<sup>†</sup></strong>
-</p>
-
-<p align="center">
-  Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences<br>
-  <sub>∗ Equal contribution &emsp; † Corresponding author</sub>
+  <a href="https://pampas-lab.github.io/ReelBench/"><img src="https://img.shields.io/badge/Project-Page-b3262d" alt="Project Page"></a>
+  <a href="https://openreview.net/forum?id=X7vtATvMpt"><img src="https://img.shields.io/badge/Paper-OpenReview-b3262d" alt="Paper on OpenReview"></a>
+  <a href="https://www.kaggle.com/datasets/ab0a86300a9dd7b939d97544b14ab6a1858b832097e16571c206491dd5d5fb18"><img src="https://img.shields.io/badge/Dataset-Kaggle-b3262d" alt="Dataset Kaggle"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/Code-Apache%202.0-b3262d" alt="Code license: Apache 2.0"></a>
+  <a href="#citation"><img src="https://img.shields.io/badge/Citation-BibTeX-b3262d" alt="Citation BibTeX"></a>
 </p>
 
 ## Overview
 
-ReelBench evaluates how image references affect multi-shot narrative video generation. For each story, we keep the shot descriptions fixed and compare three inputs: asset images alone, assets with storyboards, and storyboards used as first frames or image references.
+[Fengjing Zhang](https://openreview.net/profile?id=~Fengjing_Zhang1)<sup>∗</sup>, [Longrong Chen](https://openreview.net/profile?id=~Longrong_Chen1)<sup>∗</sup>, [Buyue Zhou](https://openreview.net/profile?id=~Buyue_Zhou1)<sup>∗</sup>, [Jian Peng](https://openreview.net/profile?id=~Jian_Peng3), [Meiling Lin](https://openreview.net/profile?id=~Meiling_Lin1), [Changliang Xu](https://openreview.net/profile?id=~Changliang_Xu1)<sup>†</sup>
 
-<p align="center">
-  <strong>100</strong> stories &emsp;·&emsp; <strong>3</strong> visual styles &emsp;·&emsp; <strong>1,926</strong> shots &emsp;·&emsp; <strong>40</strong> sub-dimensions
-</p>
+Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences<br>
+∗ Equal contribution · † Corresponding author
+
+ReelBench evaluates how image references affect multi-shot narrative video generation. For each story, we keep the shot descriptions fixed and compare three inputs: asset images alone, assets with storyboards, and storyboards used as first frames or image references.
 
 [![ReelBench data, evaluation dimensions and reference conditions](project-page/media/teaser.png)](https://pampas-lab.github.io/ReelBench/)
 
@@ -169,6 +160,12 @@ Stage 3: Score aggregation
     Per-shot weighted average → story-level mean
 ```
 
+## License
+
+The ReelBench source code is licensed under the [Apache License 2.0](LICENSE).
+
+The [ReelBench dataset](https://www.kaggle.com/datasets/ab0a86300a9dd7b939d97544b14ab6a1858b832097e16571c206491dd5d5fb18) is subject to the terms listed on Kaggle. The code license does not cover the dataset, paper, figures, images, or videos.
+
 ## Citation
 
 ```bibtex
@@ -177,12 +174,6 @@ Stage 3: Score aggregation
   author = {Fengjing Zhang and Longrong Chen and Buyue Zhou and Jian Peng and Meiling Lin and Changliang Xu},
   booktitle = {International Conference on Learning Representations},
   year = {2027},
-  url = {https://pampas-lab.github.io/ReelBench/}
+  url = {https://openreview.net/forum?id=X7vtATvMpt}
 }
 ```
-
-## License
-
-The ReelBench source code is licensed under the [Apache License 2.0](LICENSE).
-
-The [ReelBench dataset](https://www.kaggle.com/datasets/ab0a86300a9dd7b939d97544b14ab6a1858b832097e16571c206491dd5d5fb18) is subject to the terms listed on Kaggle. The code license does not cover the dataset, paper, figures, images, or videos.
