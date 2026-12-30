@@ -1,13 +1,13 @@
 # ReelBench: Towards Systematic Evaluation of Multi-Shot Narrative Video Generation under Image Reference
 
-**ICLR 2027** ? [Project page](https://pampas-lab.github.io/ReelBench/) ? [Video comparisons](https://pampas-lab.github.io/ReelBench/#cases) ? [Dataset](https://www.kaggle.com/datasets/ab0a86300a9dd7b939d97544b14ab6a1858b832097e16571c206491dd5d5fb18) ? [Citation](#citation)
+**ICLR 2027** · [Project page](https://pampas-lab.github.io/ReelBench/) · [Video comparisons](https://pampas-lab.github.io/ReelBench/#cases) · [Dataset](https://www.kaggle.com/datasets/ab0a86300a9dd7b939d97544b14ab6a1858b832097e16571c206491dd5d5fb18) · [Citation](#citation)
 
-Fengjing Zhang?, Longrong Chen?, Buyue Zhou?, Jian Peng, Meiling Lin, Changliang Xu?
+Fengjing Zhang∗, Longrong Chen∗, Buyue Zhou∗, Jian Peng, Meiling Lin, Changliang Xu†
 
 Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences
-? Equal contribution ? ? Corresponding author
+∗ Equal contribution · † Corresponding author
 
-ReelBench studies how image references affect multi-shot narrative video generation. We keep the story and shot descriptions fixed and vary the visual inputs. The dataset covers **100 stories**, **300 story?style pairs** and **1,926 shots** across 3D animation, live action and 2D anime.
+ReelBench studies how image references affect multi-shot narrative video generation. We keep the story and shot descriptions fixed and vary the visual inputs. The dataset covers **100 stories**, **300 story–style pairs** and **1,926 shots** across 3D animation, live action and 2D anime.
 
 [![ReelBench data, evaluation dimensions and reference conditions](project-page/media/teaser.png)](https://pampas-lab.github.io/ReelBench/)
 
@@ -19,7 +19,7 @@ ReelBench studies how image references affect multi-shot narrative video generat
 | SA-R2V | Asset images and storyboard | **70.40** |
 | I2V | Storyboard as the first frame | 66.95 |
 
-These scores cover the controlled comparison on 100 stories in the 3D animation style. The [cross-model experiment](https://pampas-lab.github.io/ReelBench/#results) uses a separate stratified sample of up to 60 story?style pairs per model. On that sample, the advantage of combined references persisted for Vidu Q2. For Seedance 2.0, no pairwise overall difference was statistically significant.
+These scores cover the controlled comparison on 100 stories in the 3D animation style. The [cross-model experiment](https://pampas-lab.github.io/ReelBench/#results) uses a separate stratified sample of up to 60 story–style pairs per model. On that sample, the advantage of combined references persisted for Vidu Q2. For Seedance 2.0, no pairwise overall difference was statistically significant.
 
 ## Evaluation
 
