@@ -12,6 +12,8 @@
 
 ## Overview
 
+# ReelBench: Towards Systematic Evaluation of Multi-Shot Narrative Video Generation under Image Reference
+
 [Fengjing Zhang](https://openreview.net/profile?id=~Fengjing_Zhang1)<sup>∗</sup>, [Longrong Chen](https://openreview.net/profile?id=~Longrong_Chen1)<sup>∗</sup>, [Buyue Zhou](https://openreview.net/profile?id=~Buyue_Zhou1)<sup>∗</sup>, [Jian Peng](https://openreview.net/profile?id=~Jian_Peng3), [Meiling Lin](https://openreview.net/profile?id=~Meiling_Lin1), [Changliang Xu](https://openreview.net/profile?id=~Changliang_Xu1)<sup>†</sup>
 
 Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences<br>
